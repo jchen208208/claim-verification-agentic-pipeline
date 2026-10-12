@@ -122,3 +122,10 @@ FinDVer/        benchmark data, not tracked, see Setup
 results/        per-claim JSON output, not tracked
 logs/           console output, not tracked
 ```
+
+## License
+
+The code is released under the MIT License, see `LICENSE`. The paper in `paper/` (text, figures and
+tables) is released under CC BY 4.0, see `paper/LICENSE`. The NeurIPS style files in `paper/` are not
+covered by either. The FINDVER benchmark is not part of this repository and carries its own MIT
+license.
