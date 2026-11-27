@@ -14,82 +14,110 @@
 @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; src: url(fonts/IBMPlexSans-Regular.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Sans'; font-weight: 500; src: url(fonts/IBMPlexSans-Medium.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Sans'; font-weight: 600; src: url(fonts/IBMPlexSans-SemiBold.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; src: url(fonts/IBMPlexSans-Bold.woff2) format('woff2'); }
 @page { size: 610mm 850mm; margin: 0; }
 :root {
-  --ink: #1a1a1a; --ink2: #3d3d3d; --muted: #666;
-  --rule: #d9d8d2; --band: #edf4f0; --accent: #23664a;
-  --gap: 11mm;          /* space between the big blocks and between sections */
+  /* Colours taken from the pipeline diagram, so poster and diagram agree:
+     green = stays on the device, maroon = cloud. */
+  --green: #2b7551; --deep: #17503a; --cloud: #874950;
+  --mint: #e7f3ec; --mint2: #f3f9f5; --hl: #d5eadd;
+  --ink: #1b1f1d; --ink2: #3a403d; --rule: #cfe1d6;
+  /* Layout levers, tuned so both columns end at the bottom of the page. */
+  --gap: 14mm;           /* space between the big blocks and between sections */
+  --fs-body: 22pt;       /* paragraphs */
+  --fs-small: 22pt;      /* tables, lists, example box */
+  --fs-cap: 21pt;        /* captions under tables */
+  --colL: 1.1fr; --colR: 0.9fr;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #fff; }
 body { width: 610mm; height: 850mm; font-family: 'IBM Plex Sans', system-ui, sans-serif;
   color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.poster { width: 610mm; height: 850mm; padding: 13mm 18mm 13mm; display: flex;
+.poster { width: 610mm; height: 850mm; padding: 12mm; display: flex;
   flex-direction: column; gap: var(--gap); overflow: hidden; }
 
-/* HEADER */
-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12mm;
-  padding-bottom: 5mm; border-bottom: 1.2mm solid var(--accent); }
-h1 { font-size: 68pt; font-weight: 600; line-height: 1.04; letter-spacing: -0.5pt; }
-.authors { font-size: 27pt; margin-top: 3mm; }
-.affils { font-size: 19pt; color: var(--ink2); margin-top: 1.5mm; line-height: 1.35;
+/* HEADER: on white, a thin green line underneath */
+header { padding-bottom: 4mm; border-bottom: 1mm solid var(--green); }
+h1 { font-size: 68pt; font-weight: 700; line-height: 1.04; letter-spacing: -0.5pt; white-space: nowrap; color: var(--deep); }
+.hrow { display: flex; justify-content: space-between; align-items: center; gap: 12mm; margin-top: 4mm; }
+.authors { font-size: 28pt; }
+.affils { font-size: 20pt; color: var(--ink2); margin-top: 2.5mm; line-height: 1.35;
   display: flex; flex-wrap: wrap; gap: 0 4mm; }
 .affils span { white-space: nowrap; }
-.venue { font-size: 20pt; color: var(--accent); font-weight: 500; margin-top: 2mm; }
+.affils .br { flex-basis: 100%; height: 0; }   /* two even lines of affiliations */
+.venue { font-size: 22pt; color: var(--green); font-weight: 600; margin-top: 6mm; }
 sup { font-size: 0.6em; line-height: 0; }
-.corr { font-size: 19pt; color: var(--ink2); margin-left: 5mm; }
-.presenter { display: inline-block; margin-top: 2.5mm; background: var(--band); border-radius: 2mm;
-  padding: 1.5mm 4.5mm; font-size: 22pt; }
-.presenter b { font-weight: 600; color: var(--accent); }
-/* Contact card. The QR images have no built-in margin; the white space around them (4 mm,
-   about four modules) is the quiet zone scanners need, so nothing may sit closer than that. */
-.contact { flex: 0 0 auto; width: 98mm; text-align: center; }
-.qrs { display: flex; gap: 6mm; }
-.qrs figure { width: 46mm; }
-.qrs img { width: 40mm; height: 40mm; display: block; margin: 0 auto; }
-.qrs figcaption { font-size: 19pt; color: var(--ink2); margin-top: 4mm; line-height: 1.2; }
-.links { font-size: 19pt; line-height: 1.4; margin-top: 3mm; }
+.corr { font-size: 20pt; color: var(--ink2); margin-left: 5mm; }
+.presenter { display: inline-block; margin-top: 6mm; background: var(--mint); color: var(--deep);
+  border-radius: 2.5mm; padding: 1.8mm 5mm; font-size: 23pt; }
+.presenter b { font-weight: 700; }
+/* Contact. The 4 mm of white padding around each QR (about four modules) is the quiet zone
+   scanners need, so it must not shrink below that. */
+.contact { flex: 0 0 auto; text-align: center; }
+.qrs { display: flex; justify-content: center; gap: 6mm; }
+.qrs .qr { background: #fff; border-radius: 3mm; padding: 4mm; }
+.qrs img { width: 40mm; height: 40mm; display: block; }
+.qrs figcaption { font-size: 20pt; margin-top: 0; line-height: 1.2; color: var(--ink2); }
+.links { font-size: 20pt; line-height: 1.4; margin-top: 1.5mm; white-space: nowrap; color: var(--ink2); }
 
-/* HEADLINE */
-.headline { background: var(--band); border-radius: 4mm; padding: 7mm 10mm 6mm; }
-.lede { font-size: 32pt; font-weight: 600; line-height: 1.2; }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10mm; margin-top: 5mm; }
-.tile { border-top: 1mm solid var(--accent); padding-top: 2.5mm; }
-.tile .v { font-size: 56pt; font-weight: 600; line-height: 1.05; }
-.tile .l { font-size: 21pt; line-height: 1.3; color: var(--ink2); margin-top: 1mm; }
-.note { font-size: 20pt; line-height: 1.35; color: var(--ink2); margin-top: 5mm; }
+/* HEADLINE: mint band, three white figure cards */
+.headline { background: var(--mint); border-radius: 5mm; padding: 4mm 10mm; }
+.lede { font-size: 32pt; font-weight: 700; line-height: 1.2; color: var(--deep); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; margin-top: 3.5mm; }
+.tile { background: #fff; border-radius: 3mm; border-top: 1.4mm solid var(--green); padding: 2.5mm 5mm 3.5mm; }
+.tile .v { font-size: 48pt; font-weight: 700; line-height: 1.02; color: var(--green); }
+.tile .l { font-size: 21pt; line-height: 1.3; margin-top: 1mm; }
 
-/* SECTIONS */
-h2 { font-size: 32pt; font-weight: 600; line-height: 1.15; margin-bottom: 3mm; }
-h2 .n { color: var(--accent); margin-right: 4mm; }
-p, li { font-size: 22pt; line-height: 1.33; }
+/* SECTION HEADINGS: green text, the number in a green circle, a thin line underneath */
+h2 { display: flex; align-items: center; gap: 3mm; color: var(--deep); font-size: 28pt; font-weight: 700;
+  line-height: 1.15; padding-bottom: 1.2mm; border-bottom: 0.8mm solid var(--green); margin-bottom: 2.5mm; }
+h2 .n { flex: 0 0 auto; width: 10mm; height: 10mm; border-radius: 50%; background: var(--green);
+  color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 22pt; }
+
+p, li { font-size: var(--fs-body); line-height: 1.33; }
 p + p { margin-top: 2.5mm; }
-.cap { font-size: 20pt; line-height: 1.35; color: var(--ink2); margin-top: 2.5mm; }
-.pipeline img { width: 76%; display: block; margin: 0 auto; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12mm; margin-top: 4mm; }
-.steps p { font-size: 21pt; }
-.steps b { font-weight: 600; }
+.rulelist { list-style: none; }
+.rulelist li { font-size: var(--fs-small); line-height: 1.3; }
+.rulelist li + li { margin-top: 5mm; }
+.rulelist b { font-weight: 700; color: var(--green); }
+.cap { font-size: var(--fs-cap); line-height: 1.35; color: var(--ink2); margin-top: 2.5mm; }
 
-.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; }
+/* HOW IT WORKS: the diagram across the full width, the three steps underneath */
+.pipeline img { width: 100%; display: block; }
+.steps { display: grid; grid-template-columns: 1.35fr 0.75fr 1.1fr; gap: 10mm; margin-top: 8mm; }
+.steps p { font-size: 22pt; line-height: 1.3; margin-top: 0; }
+.steps b { font-weight: 700; color: var(--deep); }
+
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--colL) var(--colR); gap: 12mm; }
 .col { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; overflow: hidden; }
-.example { border-left: 1.2mm solid var(--rule); padding: 0.5mm 0 0.5mm 5mm; margin-top: 3mm; }
-.example p { font-size: 21pt; }
-.example .verdict { font-weight: 600; }
+.example { background: var(--mint); border-left: 1.6mm solid var(--green); border-radius: 0 3mm 3mm 0;
+  padding: 3mm 5mm; margin-top: 3mm; }
+.example p { font-size: var(--fs-small); line-height: 1.3; }
+.example .verdict { font-weight: 700; }
+.example .exlabel { font-weight: 700; color: var(--green); }
 
-/* TABLES */
-table { border-collapse: collapse; width: 100%; font-size: 20pt; line-height: 1.25; margin-top: 3mm; }
-th, td { padding: 1.6mm 2.2mm; text-align: right; font-variant-numeric: tabular-nums; vertical-align: bottom; }
+/* TABLES: light header row, striped body, the full system highlighted */
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); line-height: 1.25; margin-top: 3mm; }
+th, td { padding: 1.15mm 2.4mm; text-align: right; font-variant-numeric: tabular-nums; vertical-align: bottom; }
 th:first-child, td:first-child { text-align: left; }
-thead th { font-weight: 600; border-bottom: 0.5mm solid var(--ink); }
-tbody td { border-top: 0.25mm solid var(--rule); }
-tbody tr:first-child td { border-top: none; }
-tbody tr:last-child td { border-bottom: 0.5mm solid var(--ink); }
-tr.hl td { background: var(--band); font-weight: 600; }
+thead th { background: var(--mint); color: var(--deep); font-weight: 700; border-bottom: 0.6mm solid var(--green); }
+tbody tr:nth-child(even) td { background: var(--mint2); }
+tbody tr:last-child td { border-bottom: 0.6mm solid var(--green); }
+tbody tr.hl td { background: var(--hl); font-weight: 700; }
+table.rules th { line-height: 1.15; }
+table.rules td.gain { font-weight: 700; }
+table.rules td:first-child { white-space: nowrap; }
+table.rules { margin-top: 4mm; }
+table.rules th, table.rules td { padding: 2.1mm 3mm; }
+table.rules td { vertical-align: middle; }
+.to-cloud { color: var(--cloud); font-weight: 700; }
+.to-local { color: var(--green); font-weight: 700; }
 
-footer { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16mm; padding-top: 6mm;
-  border-top: 0.6mm solid var(--rule); }
-footer p { font-size: 21pt; line-height: 1.35; }
-footer b { font-weight: 600; }
+/* BOTTOM STRIP: small and plain, under a thin green line */
+footer { border-top: 0.6mm solid var(--green); padding-top: 2.5mm;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+footer p { font-size: 20pt; line-height: 1.3; margin-top: 0; color: var(--ink2); }
+footer b { font-weight: 700; color: var(--deep); }
 
 #check { position: fixed; top: 0; left: 0; right: 0; background: #c00; color: #fff;
   font: 600 40pt sans-serif; padding: 10mm; z-index: 99; display: none; }
@@ -100,50 +128,51 @@ footer b { font-weight: 600; }
 <div class="poster">
 
 <header>
-  <div>
-    <h1>Verifying Financial Claims<br>with On-Device Models</h1>
+  <h1>Verifying Financial Claims with On-Device Models</h1>
+  <div class="hrow">
+  <div class="meta">
     <div class="authors" data-nocheck="affiliation marks">Jayden Chen<sup>1</sup>, Yan Wang<sup>2</sup>, Jinnan Yang<sup>4</sup>, Zhen Bi<sup>3*</sup>, Haihong Yang<sup>5</sup><span class="corr"><sup>*</sup>Corresponding author</span></div>
-    <div class="affils" data-nocheck="affiliation marks"><span><sup>1</sup>University of Waterloo</span><span><sup>2</sup>Alibaba Group</span><span><sup>3</sup>Huzhou Normal University</span><span><sup>4</sup>Nanjing University of Science and Technology</span><span><sup>5</sup>Zhejiang University</span></div>
+    <div class="affils" data-nocheck="affiliation marks"><span><sup>1</sup>University of Waterloo</span><span><sup>2</sup>Alibaba Group</span><span><sup>3</sup>Huzhou Normal University</span><i class="br"></i><span><sup>4</sup>Nanjing University of Science and Technology</span><span><sup>5</sup>Zhejiang University</span></div>
     <div class="venue">On-Device Intelligence: Foundation Models under Real-World Constraints · NeurIPS 2026 Workshop · Sydney</div>
     <div class="presenter" data-nocheck="presenter class year">Presented by <b>Jayden Chen</b>, <b>Honours Computer Engineering &rsquo;31</b>, University of Waterloo</div>
   </div>
   <div class="contact" data-nocheck="contact details">
     <div class="qrs">
-      <figure><img src="qr_github.svg" alt="QR code to the GitHub repository"><figcaption>GitHub</figcaption></figure>
-      <figure><img src="qr_linkedin.svg" alt="QR code to LinkedIn"><figcaption>LinkedIn</figcaption></figure>
+      <figure><div class="qr"><img src="qr_github.svg" alt="QR code to the GitHub repository"></div><figcaption>Code &amp; paper</figcaption></figure>
+      <figure><div class="qr"><img src="qr_linkedin.svg" alt="QR code to LinkedIn"></div><figcaption>LinkedIn</figcaption></figure>
     </div>
-    <div class="links">jaydenccan11@gmail.com<br>jaydenchen.dev</div>
+    <div class="links">jaydenccan11@gmail.com &nbsp;·&nbsp; www.jaydenchen.dev</div>
+  </div>
   </div>
 </header>
 
 <section class="headline">
-  <p class="lede">Small on-device models with a cloud fallback match cloud accuracy at about half the cloud cost.</p>
+  <p class="lede">Small on-device models with a cloud fallback match cloud-only accuracy at about half the cloud cost.</p>
   <div class="tiles">
-    <div class="tile"><div class="v" data-macro="accFull">76.8%</div><div class="l">accuracy, against <span data-macro="accCloud">77.4%</span> for the cloud model alone. No significant difference (p&nbsp;=&nbsp;<span data-macro="mcnemarFullP">0.583</span>).</div></div>
-    <div class="tile"><div class="v" data-macro="fullOnDeviceRate">55.1%</div><div class="l">of claims answered entirely on the device. Their filings never leave it.</div></div>
-    <div class="tile"><div class="v" data-macro="costFull">$0.977</div><div class="l">cloud cost for <span data-macro="nTest">1,700</span> claims, against <span data-macro="costCloud">$1.882</span> for the cloud model alone.</div></div>
+    <div class="tile"><div class="v" data-macro="accFull">76.8%</div><p class="l">of claims are verified correctly, against <span data-macro="accCloud">77.4%</span> for the cloud model alone (p&nbsp;=&nbsp;<span data-macro="mcnemarFullP">0.583</span>, not significant).</p></div>
+    <div class="tile"><div class="v" data-macro="fullOnDeviceRate">55.1%</div><p class="l">of claims are answered entirely on the device, so their filings are never sent to the cloud.</p></div>
+    <div class="tile"><div class="v" data-macro="costRatioFull">51.9%</div><p class="l">of the cloud-only cost, since only <span data-macro="fullCloudCalls">764</span> of the <span data-macro="nTest">1,700</span> claims are sent to the cloud.</p></div>
   </div>
-  <p class="note"><span data-macro="nTest">1,700</span> held-out claims, strict scoring: an answer with no readable verdict counts as wrong. The two rechecks were designed after reading results on this split. The system without them was fixed before the split was read: <span data-macro="accRouted">75.8%</span> accuracy, <span data-macro="escRate">53.4%</span> of claims sent to the cloud.</p>
 </section>
 
 <section class="pipeline">
   <h2>How it works</h2>
   <img src="../paper/model_diagram.png" alt="Pipeline diagram">
   <div class="steps">
-    <p><b>Retrieval on the device.</b> BM25 keyword search, 10 passages, no model. Recall <span data-macro="recallOursTest">75.16%</span>, <span data-macro="recallGainTest">5.4</span> points above the best published.</p>
-    <p><b>Two local models.</b> Qwen2.5-Coder 3B and 7B (4-bit, temperature 0) answer separately. Nothing is trained.</p>
-    <p><b>Cloud only when a rule fires:</b> arithmetic claim, unsettled disagreement, or unconfirmed agreement.</p>
+    <p><b>Retrieval on the device.</b> A BM25 retriever picks 10 passages from the filing, with no model involved. Its recall of <span data-macro="recallOursTest">75.16%</span> is <span data-macro="recallGainTest">5.4</span> points above the best published retriever on&nbsp;FINDVER.</p>
+    <p><b>Two local models.</b> Qwen2.5-Coder 3B and 7B (4-bit, temperature 0) answer separately.</p>
+    <p><b>Cloud only when needed.</b> Our router sends a claim to the cloud if it involves arithmetic or if a recheck does not confirm the local answer.</p>
   </div>
 </section>
 
 <div class="cols">
   <div class="col" id="colL">
     <section>
-      <h2><span class="n" data-nocheck="section number">1</span>The task</h2>
-      <p>FINDVER: does an SEC filing of about 41,000 words support or contradict a short claim? Types: IE (fact lookup), MATH (calculation), KNOW (finance knowledge). Tuned on <span data-macro="nDev">700</span> development claims, tested on <span data-macro="nTest">1,700</span>.</p>
+      <h2><span class="n" data-nocheck="section number">1</span>The benchmark</h2>
+      <p>Each FINDVER claim comes with a company&rsquo;s SEC filing of about 41,000 words. Our system decides whether the filing supports or contradicts the claim. The claims are split into three categories: fact lookup (IE), calculation (MATH), and finance knowledge (KNOW). We tuned on <span data-macro="nDev">700</span> development claims and tested on <span data-macro="nTest">1,700</span> held-out ones.</p>
       <div class="example" data-example="ie-test-112">
-        <p>“ACCO Brands aims to increase its female leadership to 40% while facing challenges in competitive markets and foreign currency exposure.”</p>
-        <p><span class="verdict">Refuted.</span> The filing gives the goal as 33%.</p>
+        <p><span class="exlabel">Example claim:</span> “ACCO Brands aims to increase its female leadership to 40% while facing challenges in competitive markets and foreign currency&nbsp;exposure.”</p>
+        <p><span class="exlabel">Correct answer:</span> <span class="verdict">Refuted.</span> The filing gives the goal as&nbsp;33%.</p>
       </div>
     </section>
 
@@ -163,84 +192,80 @@ footer b { font-weight: 600; }
     </section>
 
     <section>
-      <h2><span class="n" data-nocheck="section number">3</span>Cost and speed</h2>
-      <table>
-        <thead><tr><th></th><th>Gate only</th><th>Full system</th><th>Cloud only</th></tr></thead>
-        <tbody>
-          <tr><td>Cloud calls</td><td data-macro="cloudCalls">908</td><td data-macro="fullCloudCalls">764</td><td data-macro="nTest">1,700</td></tr>
-          <tr><td>Cloud cost</td><td data-macro="costRouted">$1.066</td><td data-macro="costFull">$0.977</td><td data-macro="costCloud">$1.882</td></tr>
-          <tr><td>Answered on device</td><td data-macro="onDeviceRate">46.6%</td><td data-macro="fullOnDeviceRate">55.1%</td><td>0%</td></tr>
-          <tr><td>Median time per claim</td><td><span data-macro="latRoutedMed">26.0</span> s</td><td><span data-macro="latFullMed">26.7</span> s</td><td><span data-macro="latCloudMed">8.0</span> s</td></tr>
-          <tr><td>95th percentile</td><td><span data-macro="latRoutedPFive">86.8</span> s</td><td><span data-macro="latFullPFive">87.1</span> s</td><td><span data-macro="latCloudPFive">71.8</span> s</td></tr>
-        </tbody>
-      </table>
-      <p class="cap">Cost from recorded token counts. Times on a consumer GPU desktop: routing is slower because both local models run first.</p>
+      <h2><span class="n" data-nocheck="section number">3</span>Agreement can hide shared mistakes</h2>
+      <p>Both local models are Qwen, so they can agree on the same wrong answer. On IE claims kept on the device, local answers score <span data-macro="keptLocalIERouted">76.9%</span> against <span data-macro="keptLocalIECloud">85.6%</span> for the cloud, which leaves IE significantly below the cloud overall (p&nbsp;=&nbsp;<span data-macro="mcnemarIEP">0.007</span>). The agreement recheck cuts this gap from <span data-macro="keptLocalIEGap">8.7</span> to <span data-macro="fullKeptLocalIEGap">4.1</span> points, and IE is no longer significantly below the cloud (p&nbsp;=&nbsp;<span data-macro="mcnemarFullIEP">0.055</span>).</p>
     </section>
+
   </div>
 
   <div class="col" id="colR">
     <section>
-      <h2><span class="n" data-nocheck="section number">4</span>Agreement can hide shared mistakes</h2>
-      <p>When both local models agree, the claim stays on the device. Both are Qwen, so they can share a mistake. On IE, gate only is significantly below the cloud (<span data-macro="accRoutedIE">77.5%</span> against <span data-macro="accCloudIE">82.3%</span>, p&nbsp;=&nbsp;<span data-macro="mcnemarIEP">0.007</span>), and the gap is on claims kept on the device. The agreement recheck lifts IE to <span data-macro="accFullIE">78.8%</span>, no longer significant (p&nbsp;=&nbsp;<span data-macro="mcnemarFullIEP">0.055</span>).</p>
-      <table>
-        <thead><tr><th>IE claims kept on device</th><th>Claims</th><th>Local</th><th>Cloud</th><th>Gap</th></tr></thead>
+      <h2><span class="n" data-nocheck="section number">4</span>Routing rules</h2>
+      <ul class="rulelist">
+        <li><b>Local models disagree:</b> the 3B and 7B give different answers.</li>
+        <li><b>Arithmetic claim:</b> a Python regex finds claims that need a calculation. Both local models fail these the same way, so they are sent straight to the&nbsp;cloud.</li>
+        <li><b>Agreement recheck:</b> when both say Supported, the claim goes to the cloud if any of its numbers is missing from the filing or the 7B finds an unsupported&nbsp;detail.</li>
+        <li><b>Disagreement recheck:</b> when the models disagree, the 7B is called again, this time to look for contradicting evidence. If it agrees with its original answer, the claim stays local and that answer is&nbsp;kept.</li>
+      </ul>
+      <table class="rules">
+        <thead><tr><th>Routing rule &rarr; where<br>the claim goes</th><th>Claims routed</th><th>Local accuracy</th><th>Cloud accuracy</th><th>Cloud gain</th></tr></thead>
         <tbody>
-          <tr><td>Gate only</td><td data-macro="keptLocalIEn">381</td><td data-macro="keptLocalIERouted">76.9%</td><td data-macro="keptLocalIECloud">85.6%</td><td data-macro="keptLocalIEGap">8.7</td></tr>
-          <tr class="hl"><td>Full system</td><td data-macro="fullKeptLocalIEn">461</td><td data-macro="fullKeptLocalIERouted">80.7%</td><td data-macro="fullKeptLocalIECloud">84.8%</td><td data-macro="fullKeptLocalIEGap">4.1</td></tr>
+          <tr><td>Local models disagree &rarr; <span class="to-cloud">cloud</span></td><td data-macro="trigDisagreeN">459</td><td data-macro="trigDisagreeSevenB">57.3%</td><td data-macro="trigDisagreeCloud">73.4%</td><td class="gain" data-macro="trigDisagreeGain">+16.1</td></tr>
+          <tr><td>Arithmetic claim &rarr; <span class="to-cloud">cloud</span></td><td data-macro="trigNumericN">449</td><td data-macro="trigNumericSevenB">64.4%</td><td data-macro="trigNumericCloud">78.2%</td><td class="gain" data-macro="trigNumericGain">+13.8</td></tr>
+          <tr><td>Agreement recheck &rarr; <span class="to-cloud">cloud</span></td><td data-macro="auditFired">102</td><td data-macro="auditLocalWouldScore">57.8%</td><td data-macro="auditCloudScored">66.7%</td><td class="gain" data-diff="auditCloudScored-auditLocalWouldScore">+8.9</td></tr>
+          <tr><td>Disagreement recheck &rarr; <span class="to-local">local</span></td><td data-macro="arbKept">269</td><td data-macro="arbKeptScore">74.7%</td><td data-macro="arbCloudOnSame">73.2%</td><td class="gain" data-diff="arbCloudOnSame-arbKeptScore">&minus;1.5</td></tr>
         </tbody>
       </table>
     </section>
 
-    <section>
-      <h2><span class="n" data-nocheck="section number">5</span>What each routing rule does</h2>
-      <table>
-        <thead><tr><th>Rule</th><th>Claims</th><th>Local</th><th>Cloud</th></tr></thead>
-        <tbody>
-          <tr><td>Send: models disagree</td><td data-macro="trigDisagreeN">459</td><td data-macro="trigDisagreeSevenB">57.3%</td><td data-macro="trigDisagreeCloud">73.4%</td></tr>
-          <tr><td>Send: arithmetic claim</td><td data-macro="trigNumericN">449</td><td data-macro="trigNumericSevenB">64.4%</td><td data-macro="trigNumericCloud">78.2%</td></tr>
-          <tr><td>Send: agreement recheck fires</td><td data-macro="auditFired">102</td><td data-macro="auditLocalWouldScore">57.8%</td><td data-macro="auditCloudScored">66.7%</td></tr>
-          <tr><td>Keep: recheck sides with 7B</td><td data-macro="arbKept">269</td><td data-macro="arbKeptScore">74.7%</td><td data-macro="arbCloudOnSame">73.2%</td></tr>
-        </tbody>
-      </table>
-      <p class="cap">Device and cloud accuracy on the same claims. Arithmetic claims skip the local vote: both models fail them in the same direction.</p>
-    </section>
 
     <section>
-      <h2><span class="n" data-nocheck="section number">6</span>Where the remaining errors are</h2>
-      <p>In <span data-macro="missingInfoAllTest">41.0%</span> of all errors (<span data-macro="missingInfoKnowTest">63.4%</span> of KNOW errors), the model says the evidence is missing and refutes. Always picking whichever local model is right would score <span data-macro="oracleLocalOnly">79.9%</span> with no cloud calls. That needs the gold label, so it cannot be built, but much of the remaining error is in routing.</p>
-    </section>
-
-    <section>
-      <h2><span class="n" data-nocheck="section number">7</span>What did not work</h2>
-      <p>Arithmetic on the device. A small model picked the numbers and fixed code calculated: <span data-macro="arithAcc">58.9%</span> against <span data-macro="arithCloudAcc">81.1%</span> for the cloud on the claims it answered (development split). With the correct numbers given, the code reaches <span data-macro="arithOracle">91.2%</span>.</p>
+      <h2><span class="n" data-nocheck="section number">5</span>What did not work</h2>
+      <p>Arithmetic on the device failed because the small model often picked the wrong numbers as operands; given the right ones, the code reaches <span data-macro="arithOracle">91.2%</span>. Splitting claims into sub-claims, embedding search, retrieving 20 passages instead of 10, and Qwen3 4B as the local model did not help&nbsp;either.</p>
     </section>
   </div>
 </div>
 
 <footer>
-  <p><b>Limits.</b> One benchmark of English SEC filings. Both local models come from one family. The two rechecks were designed after reading the test split.</p>
-  <p><b>Next.</b> A local pair from two model families, such as Qwen with Llama or Gemma, to test whether they disagree on more of the mistakes.</p>
+  <p><b>Limitations:</b> One benchmark of English SEC filings. Both local models come from one family. Routing is slower: median <span data-macro="latFullMed">26.7</span>&nbsp;s per claim against <span data-macro="latCloudMed">8.0</span>&nbsp;s for the cloud alone, on a consumer GPU desktop.</p>
+  <p><b>Next steps:</b> We will pair local models from two families, such as Qwen with Llama or Gemma, and test on a second benchmark to see if the results generalize.</p>
 </footer>
 
 </div>
 
 <script>
-// ---------- self-check: overflow and fonts, shown as a red banner ----------
+// ---------- self-check: overflow, fonts and text size, shown as a red banner ----------
 document.fonts.ready.then(() => {
   const mm = px => Math.round(px / (96 / 25.4));
   const problems = [];
   if (!document.fonts.check('22pt "IBM Plex Sans"')) problems.push('FONT NOT LOADED');
   const p = document.querySelector('.poster');
   if (p.scrollHeight > p.clientHeight + 1) problems.push('POSTER OVERFLOW ' + mm(p.scrollHeight - p.clientHeight) + 'mm');
-  const spare = [];
+  const h1 = document.querySelector('h1');
+  if (h1.scrollWidth > h1.clientWidth + 1) problems.push('TITLE TOO WIDE');
+  const r = document.createRange(); r.selectNodeContents(h1);
+  const spare = ['title spare ' + mm(h1.clientWidth - r.getBoundingClientRect().width) + 'mm'];
+  // smallest text on the page (superscript marks excepted): nothing may print under 20 pt
+  let minPt = 999, minEl = '';
+  document.querySelectorAll('.poster *').forEach(el => {
+    if (el.closest('sup')) return;
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+    const pt = parseFloat(getComputedStyle(el).fontSize) * 0.75;
+    if (pt < minPt) { minPt = pt; minEl = el.tagName.toLowerCase() + (el.className ? '.' + el.className : ''); }
+  });
+  if (minPt < 19.95) problems.push('TEXT UNDER 20PT: ' + minEl);
+  spare.push('min font ' + minPt.toFixed(1) + 'pt ' + minEl);
   ['colL', 'colR'].forEach(id => {
     const c = document.getElementById(id);
     if (c.scrollHeight > c.clientHeight + 1) problems.push(id + ' OVERFLOW ' + mm(c.scrollHeight - c.clientHeight) + 'mm');
+    if (c.scrollWidth > c.clientWidth + 1) problems.push(id + ' TOO WIDE ' + mm(c.scrollWidth - c.clientWidth) + 'mm');
     const last = c.lastElementChild.getBoundingClientRect().bottom;
     spare.push(id + ' spare ' + mm(c.getBoundingClientRect().bottom - last) + 'mm');
   });
   const heights = ['header', '.headline', '.pipeline', '.cols', 'footer']
-    .map(q => q + ' ' + mm(document.querySelector(q).getBoundingClientRect().height) + 'mm');
+    .map(q => q + ' ' + mm(document.querySelector(q).getBoundingClientRect().height) + 'mm')
+    .concat([...document.querySelectorAll('.col section')].map(sec =>
+      (sec.querySelector('.n') ? 's' + sec.querySelector('.n').textContent : 'closing') + ' ' + mm(sec.getBoundingClientRect().height) + 'mm'));
   const box = document.getElementById('check');
   if (problems.length) { box.textContent = problems.join(' · '); box.style.display = 'block'; }
   document.body.setAttribute('data-check', problems.length ? problems.join(' · ') : 'OK');

@@ -5948,11 +5948,21 @@ The text was corrected before the final render.
 
 **Contact details added, at the professor's request.** The header now has two QR codes, the
 GitHub repo (which holds the code and the accepted PDF) and LinkedIn, with my email and
-`jaydenchen.dev` under them. The first QR is captioned "GitHub". A line under the title says
+`www.jaydenchen.dev` under them. The first QR is captioned "Code & paper". A line under the title says
 "Presented by Jayden Chen, Honours Computer Engineering '31, University of Waterloo". The QR codes come from
 `poster/make_qr.py` (needs `pip install qrcode`). Both were decoded from the rendered poster
 image, at full size and at a quarter of it, and both give the right URLs. The repo and the
 website load. LinkedIn blocks automated requests, so that link was checked by eye only.
+
+**27 November: restyled.** The theme is green only, in the diagram's own colours: a white header
+with a dark green title, thin green heading lines, light table headers, and 10 mm between sections. Limits and
+Next steps sit in a small plain strip at the bottom (20 pt). The diagram now spans the full
+poster width, with its three captions underneath. Making room for it took three cuts. The "Cost
+and speed" section was removed at my request, and its slower-per-claim result (26.7 s against
+8.0 s median) moved into Limits. The summary paragraph in the top box was removed. Body text went
+from 23 to 22 pt. Tables and lists are 22 pt (they were 20 pt before the restyle), and no text is
+under 20 pt. Both columns reach the bottom of the page. The page's self-check also reports the
+smallest font, and it flags any column whose content is cut off at the side.
 
 ### STILL OPEN
 

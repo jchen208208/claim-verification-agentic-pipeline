@@ -8,11 +8,12 @@ Three checks:
      This is a transcription check: it catches a typo, not a number put in the wrong place.
   2. Every element marked data-macro="<name>" shows exactly the value of that numbers.tex macro.
      This is the stronger check: it catches a real number put in the wrong cell.
-  3. The example claim is quoted exactly from FinDVer/data/test.json, with its real label.
+  3. Every example claim is quoted exactly from FinDVer/data/test.json, with its real label.
 
 Elements marked data-nocheck (section numbers, affiliation marks) are skipped and listed.
 Exits 1 on any failure.
 """
+import html
 import json
 import re
 import sys
@@ -65,8 +66,8 @@ class Page(HTMLParser):
         if tag in VOID:
             return
         macro = None
-        if "data-macro" in a:
-            self.macro_text.append([a["data-macro"], ""])
+        if "data-macro" in a or "data-diff" in a:
+            self.macro_text.append([a.get("data-macro") or "diff:" + a["data-diff"], ""])
             macro = len(self.macro_text) - 1
         self.stack.append((tag, skip, macro))
 
@@ -85,11 +86,10 @@ class Page(HTMLParser):
                 self.macro_text[macro][1] += data
 
 
-def example_text(dom):
-    m = re.search(r'<div class="example" data-example="([^"]+)">([\s\S]*?)</div>', dom)
-    if not m:
-        return None, ""
-    return m.group(1), " ".join(re.sub(r"<[^>]+>", " ", m.group(2)).split())
+def examples(dom):
+    for m in re.finditer(r'<div class="example" data-example="([^"]+)">([\s\S]*?)</div>', dom):
+        # unescape first, so a non-breaking space counts as an ordinary space in the quote
+        yield m.group(1), " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))).split())
 
 
 def macros(tex):
@@ -107,6 +107,25 @@ def main():
     page.feed(dom)
     text = " ".join(" ".join(page.chunks).split())
 
+    # 2b. every data-diff="A-B" element shows macro A minus macro B, to one decimal.
+    #     A difference is derived, not printed in the paper, so it is allowed in check 1 only
+    #     after it passes here.
+    for name, shown in page.macro_text:
+        if not name.startswith("diff:"):
+            continue
+        a_name, b_name = name[5:].split("-")
+        if a_name not in M or b_name not in M:
+            fails.append(f"{name}: macro not defined in numbers.tex")
+            continue
+        want = round(float(first_number(M[a_name])) - float(first_number(M[b_name])), 1)
+        sign = -1 if re.search(r"[\u2212-]\s*\d", shown) else 1
+        got = sign * float(first_number(shown))
+        if abs(got - want) > 1e-9:
+            fails.append(f"{name}: poster shows '{shown.strip()}', macros give {want:+.1f}")
+        else:
+            allowed.add(first_number(shown))
+            print(f"2b. {a_name} - {b_name} = {want:+.1f}, matches the poster")
+
     # 1. every visible number traces to the paper
     found = sorted(numbers_in(text), key=float)
     missing = [n for n in found if n not in allowed and n not in DEFINITIONAL]
@@ -120,31 +139,34 @@ def main():
 
     # 2. every data-macro element shows exactly its macro's value
     for name, shown in page.macro_text:
+        if name.startswith("diff:"):
+            continue
         if name not in M:
             fails.append(f"data-macro {name} is not defined in numbers.tex")
         elif first_number(shown) != first_number(M[name]):
             fails.append(f"{name}: poster shows '{shown.strip()}', numbers.tex says '{M[name]}'")
-    tagged = len(page.macro_text)
+    tagged = len([n for n, _ in page.macro_text if not n.startswith("diff:")])
     print(f"2. {tagged} tagged numbers checked against their named macros "
-          f"({len({n for n, _ in page.macro_text})} distinct macros)")
+          f"({len({n for n, _ in page.macro_text if not n.startswith("diff:")})} distinct macros)")
 
-    # 3. the example claim is real and correctly labelled
-    ex_id, ex_text = example_text(dom)
-    rec = {e["example_id"]: e for e in json.loads(TEST.read_text())}.get(ex_id)
-    if rec is None:
-        fails.append(f"example {ex_id} not found in test.json")
-    else:
+    # 3. every example claim is real and correctly labelled
+    records = {e["example_id"]: e for e in json.loads(TEST.read_text())}
+    # compare numbers with units attached, so "35%" cannot match an unrelated "Paragraph 35"
+    unit = re.compile(r"\$?\d[\d,]*(?:\.\d+)?%?")
+    for ex_id, ex_text in examples(dom):
+        rec = records.get(ex_id)
+        if rec is None:
+            fails.append(f"example {ex_id} not found in test.json")
+            continue
         expl = rec.get("explanation") or rec.get("explaination") or ""
         if rec["statement"] not in ex_text:
-            fails.append("example claim is not quoted exactly")
+            fails.append(f"example {ex_id}: claim is not quoted exactly")
         label = "Entailed." if rec["entailment_label"] else "Refuted."
         if label not in ex_text:
-            fails.append(f"example verdict should be {label}")
-        # compare with units attached, so "35%" cannot match an unrelated "Paragraph 35"
-        unit = re.compile(r"\$?\d[\d,]*(?:\.\d+)?%?")
+            fails.append(f"example {ex_id}: verdict should be {label}")
         for n in set(unit.findall(ex_text)) - set(unit.findall(rec["statement"])):
             if n not in set(unit.findall(expl)):
-                fails.append(f"example number {n} is not in the claim or its explanation")
+                fails.append(f"example {ex_id}: number {n} is not in the claim or its explanation")
         print(f"3. example {ex_id}: quoted exactly, label {label}, numbers traced to the record")
 
     if fails:
