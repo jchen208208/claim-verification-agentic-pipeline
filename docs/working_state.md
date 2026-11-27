@@ -5905,3 +5905,57 @@ text quoted in `build_log.md`. The operative points:
    the reviewers asked for. The two-device re-run is the one the professor asked for. Both need the
    new laptop.
 6. **`CLAUDE.md` stale lines**, still three, listed under 19 September. Unchanged by today.
+
+---
+
+## 26 November: THE POSTER IS DRAFTED. It needs the arXiv link and a printer.
+
+No experiments. A poster was built for the 12 December sessions. Nothing is committed.
+
+**Requirements, read from `odi2026.github.io/content/posters.md` and the NeurIPS instructions page.**
+61 cm wide by 85 cm tall, portrait. Poster Session I is 10:35 to 11:35 and Session II is 15:15
+to 16:15 AEDT, Room MR C3.6. The digital copy goes to `neurips.cc/PosterUpload`. No upload deadline
+is listed, but NeurIPS recommends at least one week before the conference, which starts 6 December.
+**The NeurIPS Sydney printing-service deadlines listed there (4 and 16 November) have passed**, so
+the poster has to be printed by us.
+
+**What exists, all in `poster/`.**
+
+- `poster.html` is the source. `render.sh` prints it with headless Chrome to `poster.pdf`
+  (610 by 850 mm, checked), `poster.png` (3603 by 5020 px, for the upload) and `thumbnail.png`.
+- `check_numbers.py` checks every number on the poster against `paper/numbers.tex` and
+  `paper/workshop.tex`. Each table cell and headline number carries `data-macro="<name>"`, and
+  83 of them are compared with that exact macro, so a real number in the wrong cell fails. It
+  also checks that the example claim (`ie-test-112`) is quoted exactly with its real label. It
+  was tested by planting six errors and caught all six. One fix was needed on the way: a
+  bare-number match let "35%" pass, because "Paragraph 35" appears in that claim's explanation.
+- **Revised the same day after my review.** The first draft used two charts. They were replaced
+  by tables, the gap between sections went from 6 or 7 mm to 11 mm, and content from the paper
+  was added: the cost and speed table, the routing-rule table, the missing-evidence error share,
+  and the local-only oracle (79.9%). The diagram was reduced to 76% of the width to make room.
+  Cut for space: the perfect-evidence result (p = 0.116) and the label-imbalance sentence.
+- The fonts are static IBM Plex Sans files in `poster/fonts/` (SIL Open Font License). The
+  Google Fonts version is a variable font, and Chrome embedded it in the PDF as Type 3 glyph
+  drawings, which some print shops flag.
+
+**The headline is cost first, chosen by me.** It reports the full system (76.8%, 44.9% to the
+cloud), with the note that the two rechecks were designed after reading the test split and that
+the gate-only system (75.8%, 53.4%) was fixed in advance.
+
+**One error was caught during the build.** A draft attached p = 0.007 and p = 0.055 to the
+kept-on-device IE gap. In the paper those p-values compare the whole IE subset against the cloud.
+The text was corrected before the final render.
+
+**Contact details added, at the professor's request.** The header now has two QR codes, the
+GitHub repo (which holds the code and the accepted PDF) and LinkedIn, with my email and
+`jaydenchen.dev` under them. The first QR is captioned "GitHub". A line under the title says
+"Presented by Jayden Chen, Honours Computer Engineering '31, University of Waterloo". The QR codes come from
+`poster/make_qr.py` (needs `pip install qrcode`). Both were decoded from the rendered poster
+image, at full size and at a quarter of it, and both give the right URLs. The repo and the
+website load. LinkedIn blocks automated requests, so that link was checked by eye only.
+
+### STILL OPEN
+
+1. **Scan both QR codes with a phone**, from the printed poster or the PDF on a screen.
+2. **Who prints, and where.** Fabric folds into luggage; paper needs a tube.
+3. **Upload the PNG to NeurIPS** once printed and final.

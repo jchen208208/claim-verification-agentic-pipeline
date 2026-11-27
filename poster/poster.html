@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ODI 2026 Poster</title>
+<!-- Poster for ODI @ NeurIPS 2026. Printed size 610 x 850 mm, portrait (workshop maximum).
+     Every number on this page comes from paper/numbers.tex or paper/workshop.tex.
+     Numbers tied to a named macro carry data-macro="<name>", and check_numbers.py compares them.
+     Render with: poster/render.sh      Check with: python3 poster/check_numbers.py -->
+<style>
+/* Static (one weight per file) fonts, from @ibm/plex-sans 1.1.0, SIL Open Font License.
+   Google Fonts serves one variable file for every weight, which Chrome embeds in the PDF as
+   Type 3 glyph drawings; static files embed as ordinary fonts that print shops expect. */
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; src: url(fonts/IBMPlexSans-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; src: url(fonts/IBMPlexSans-Medium.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; src: url(fonts/IBMPlexSans-SemiBold.woff2) format('woff2'); }
+@page { size: 610mm 850mm; margin: 0; }
+:root {
+  --ink: #1a1a1a; --ink2: #3d3d3d; --muted: #666;
+  --rule: #d9d8d2; --band: #edf4f0; --accent: #23664a;
+  --gap: 11mm;          /* space between the big blocks and between sections */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { width: 610mm; height: 850mm; font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.poster { width: 610mm; height: 850mm; padding: 13mm 18mm 13mm; display: flex;
+  flex-direction: column; gap: var(--gap); overflow: hidden; }
+
+/* HEADER */
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12mm;
+  padding-bottom: 5mm; border-bottom: 1.2mm solid var(--accent); }
+h1 { font-size: 68pt; font-weight: 600; line-height: 1.04; letter-spacing: -0.5pt; }
+.authors { font-size: 27pt; margin-top: 3mm; }
+.affils { font-size: 19pt; color: var(--ink2); margin-top: 1.5mm; line-height: 1.35;
+  display: flex; flex-wrap: wrap; gap: 0 4mm; }
+.affils span { white-space: nowrap; }
+.venue { font-size: 20pt; color: var(--accent); font-weight: 500; margin-top: 2mm; }
+sup { font-size: 0.6em; line-height: 0; }
+.corr { font-size: 19pt; color: var(--ink2); margin-left: 5mm; }
+.presenter { display: inline-block; margin-top: 2.5mm; background: var(--band); border-radius: 2mm;
+  padding: 1.5mm 4.5mm; font-size: 22pt; }
+.presenter b { font-weight: 600; color: var(--accent); }
+/* Contact card. The QR images have no built-in margin; the white space around them (4 mm,
+   about four modules) is the quiet zone scanners need, so nothing may sit closer than that. */
+.contact { flex: 0 0 auto; width: 98mm; text-align: center; }
+.qrs { display: flex; gap: 6mm; }
+.qrs figure { width: 46mm; }
+.qrs img { width: 40mm; height: 40mm; display: block; margin: 0 auto; }
+.qrs figcaption { font-size: 19pt; color: var(--ink2); margin-top: 4mm; line-height: 1.2; }
+.links { font-size: 19pt; line-height: 1.4; margin-top: 3mm; }
+
+/* HEADLINE */
+.headline { background: var(--band); border-radius: 4mm; padding: 7mm 10mm 6mm; }
+.lede { font-size: 32pt; font-weight: 600; line-height: 1.2; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10mm; margin-top: 5mm; }
+.tile { border-top: 1mm solid var(--accent); padding-top: 2.5mm; }
+.tile .v { font-size: 56pt; font-weight: 600; line-height: 1.05; }
+.tile .l { font-size: 21pt; line-height: 1.3; color: var(--ink2); margin-top: 1mm; }
+.note { font-size: 20pt; line-height: 1.35; color: var(--ink2); margin-top: 5mm; }
+
+/* SECTIONS */
+h2 { font-size: 32pt; font-weight: 600; line-height: 1.15; margin-bottom: 3mm; }
+h2 .n { color: var(--accent); margin-right: 4mm; }
+p, li { font-size: 22pt; line-height: 1.33; }
+p + p { margin-top: 2.5mm; }
+.cap { font-size: 20pt; line-height: 1.35; color: var(--ink2); margin-top: 2.5mm; }
+.pipeline img { width: 76%; display: block; margin: 0 auto; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12mm; margin-top: 4mm; }
+.steps p { font-size: 21pt; }
+.steps b { font-weight: 600; }
+
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; }
+.col { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; overflow: hidden; }
+.example { border-left: 1.2mm solid var(--rule); padding: 0.5mm 0 0.5mm 5mm; margin-top: 3mm; }
+.example p { font-size: 21pt; }
+.example .verdict { font-weight: 600; }
+
+/* TABLES */
+table { border-collapse: collapse; width: 100%; font-size: 20pt; line-height: 1.25; margin-top: 3mm; }
+th, td { padding: 1.6mm 2.2mm; text-align: right; font-variant-numeric: tabular-nums; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 600; border-bottom: 0.5mm solid var(--ink); }
+tbody td { border-top: 0.25mm solid var(--rule); }
+tbody tr:first-child td { border-top: none; }
+tbody tr:last-child td { border-bottom: 0.5mm solid var(--ink); }
+tr.hl td { background: var(--band); font-weight: 600; }
+
+footer { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16mm; padding-top: 6mm;
+  border-top: 0.6mm solid var(--rule); }
+footer p { font-size: 21pt; line-height: 1.35; }
+footer b { font-weight: 600; }
+
+#check { position: fixed; top: 0; left: 0; right: 0; background: #c00; color: #fff;
+  font: 600 40pt sans-serif; padding: 10mm; z-index: 99; display: none; }
+</style>
+</head>
+<body>
+<div id="check" data-nocheck="banner"></div>
+<div class="poster">
+
+<header>
+  <div>
+    <h1>Verifying Financial Claims<br>with On-Device Models</h1>
+    <div class="authors" data-nocheck="affiliation marks">Jayden Chen<sup>1</sup>, Yan Wang<sup>2</sup>, Jinnan Yang<sup>4</sup>, Zhen Bi<sup>3*</sup>, Haihong Yang<sup>5</sup><span class="corr"><sup>*</sup>Corresponding author</span></div>
+    <div class="affils" data-nocheck="affiliation marks"><span><sup>1</sup>University of Waterloo</span><span><sup>2</sup>Alibaba Group</span><span><sup>3</sup>Huzhou Normal University</span><span><sup>4</sup>Nanjing University of Science and Technology</span><span><sup>5</sup>Zhejiang University</span></div>
+    <div class="venue">On-Device Intelligence: Foundation Models under Real-World Constraints · NeurIPS 2026 Workshop · Sydney</div>
+    <div class="presenter" data-nocheck="presenter class year">Presented by <b>Jayden Chen</b>, <b>Honours Computer Engineering &rsquo;31</b>, University of Waterloo</div>
+  </div>
+  <div class="contact" data-nocheck="contact details">
+    <div class="qrs">
+      <figure><img src="qr_github.svg" alt="QR code to the GitHub repository"><figcaption>GitHub</figcaption></figure>
+      <figure><img src="qr_linkedin.svg" alt="QR code to LinkedIn"><figcaption>LinkedIn</figcaption></figure>
+    </div>
+    <div class="links">jaydenccan11@gmail.com<br>jaydenchen.dev</div>
+  </div>
+</header>
+
+<section class="headline">
+  <p class="lede">Small on-device models with a cloud fallback match cloud accuracy at about half the cloud cost.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v" data-macro="accFull">76.8%</div><div class="l">accuracy, against <span data-macro="accCloud">77.4%</span> for the cloud model alone. No significant difference (p&nbsp;=&nbsp;<span data-macro="mcnemarFullP">0.583</span>).</div></div>
+    <div class="tile"><div class="v" data-macro="fullOnDeviceRate">55.1%</div><div class="l">of claims answered entirely on the device. Their filings never leave it.</div></div>
+    <div class="tile"><div class="v" data-macro="costFull">$0.977</div><div class="l">cloud cost for <span data-macro="nTest">1,700</span> claims, against <span data-macro="costCloud">$1.882</span> for the cloud model alone.</div></div>
+  </div>
+  <p class="note"><span data-macro="nTest">1,700</span> held-out claims, strict scoring: an answer with no readable verdict counts as wrong. The two rechecks were designed after reading results on this split. The system without them was fixed before the split was read: <span data-macro="accRouted">75.8%</span> accuracy, <span data-macro="escRate">53.4%</span> of claims sent to the cloud.</p>
+</section>
+
+<section class="pipeline">
+  <h2>How it works</h2>
+  <img src="../paper/model_diagram.png" alt="Pipeline diagram">
+  <div class="steps">
+    <p><b>Retrieval on the device.</b> BM25 keyword search, 10 passages, no model. Recall <span data-macro="recallOursTest">75.16%</span>, <span data-macro="recallGainTest">5.4</span> points above the best published.</p>
+    <p><b>Two local models.</b> Qwen2.5-Coder 3B and 7B (4-bit, temperature 0) answer separately. Nothing is trained.</p>
+    <p><b>Cloud only when a rule fires:</b> arithmetic claim, unsettled disagreement, or unconfirmed agreement.</p>
+  </div>
+</section>
+
+<div class="cols">
+  <div class="col" id="colL">
+    <section>
+      <h2><span class="n" data-nocheck="section number">1</span>The task</h2>
+      <p>FINDVER: does an SEC filing of about 41,000 words support or contradict a short claim? Types: IE (fact lookup), MATH (calculation), KNOW (finance knowledge). Tuned on <span data-macro="nDev">700</span> development claims, tested on <span data-macro="nTest">1,700</span>.</p>
+      <div class="example" data-example="ie-test-112">
+        <p>“ACCO Brands aims to increase its female leadership to 40% while facing challenges in competitive markets and foreign currency exposure.”</p>
+        <p><span class="verdict">Refuted.</span> The filing gives the goal as 33%.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n" data-nocheck="section number">2</span>Accuracy</h2>
+      <table>
+        <thead><tr><th>System</th><th>All</th><th>IE</th><th>MATH</th><th>KNOW</th><th>To cloud</th></tr></thead>
+        <tbody>
+          <tr><td>3B alone</td><td data-macro="accThreeB">59.8</td><td data-macro="accThreeBIE">63.3</td><td data-macro="accThreeBMATH">57.3</td><td data-macro="accThreeBKNOW">58.4</td><td>0%</td></tr>
+          <tr><td>7B alone</td><td data-macro="accSevenB">67.8</td><td data-macro="accSevenBIE">68.5</td><td data-macro="accSevenBMATH">66.5</td><td data-macro="accSevenBKNOW">68.6</td><td>0%</td></tr>
+          <tr><td>Gate only</td><td data-macro="accRouted">75.8</td><td data-macro="accRoutedIE">77.5</td><td data-macro="accRoutedMATH">77.3</td><td data-macro="accRoutedKNOW">72.0</td><td data-macro="escRate">53.4%</td></tr>
+          <tr class="hl"><td>Full system</td><td data-macro="accFull">76.8</td><td data-macro="accFullIE">78.8</td><td data-macro="accFullMATH">77.3</td><td data-macro="accFullKNOW">73.6</td><td data-macro="fullEscRate">44.9%</td></tr>
+          <tr><td>Cloud only</td><td data-macro="accCloud">77.4</td><td data-macro="accCloudIE">82.3</td><td data-macro="accCloudMATH">77.2</td><td data-macro="accCloudKNOW">71.6</td><td>100%</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Accuracy in %. Neither routed system differs significantly from cloud only (p&nbsp;=&nbsp;<span data-macro="mcnemarAllP">0.119</span> gate only, p&nbsp;=&nbsp;<span data-macro="mcnemarFullP">0.583</span> full system).</p>
+    </section>
+
+    <section>
+      <h2><span class="n" data-nocheck="section number">3</span>Cost and speed</h2>
+      <table>
+        <thead><tr><th></th><th>Gate only</th><th>Full system</th><th>Cloud only</th></tr></thead>
+        <tbody>
+          <tr><td>Cloud calls</td><td data-macro="cloudCalls">908</td><td data-macro="fullCloudCalls">764</td><td data-macro="nTest">1,700</td></tr>
+          <tr><td>Cloud cost</td><td data-macro="costRouted">$1.066</td><td data-macro="costFull">$0.977</td><td data-macro="costCloud">$1.882</td></tr>
+          <tr><td>Answered on device</td><td data-macro="onDeviceRate">46.6%</td><td data-macro="fullOnDeviceRate">55.1%</td><td>0%</td></tr>
+          <tr><td>Median time per claim</td><td><span data-macro="latRoutedMed">26.0</span> s</td><td><span data-macro="latFullMed">26.7</span> s</td><td><span data-macro="latCloudMed">8.0</span> s</td></tr>
+          <tr><td>95th percentile</td><td><span data-macro="latRoutedPFive">86.8</span> s</td><td><span data-macro="latFullPFive">87.1</span> s</td><td><span data-macro="latCloudPFive">71.8</span> s</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Cost from recorded token counts. Times on a consumer GPU desktop: routing is slower because both local models run first.</p>
+    </section>
+  </div>
+
+  <div class="col" id="colR">
+    <section>
+      <h2><span class="n" data-nocheck="section number">4</span>Agreement can hide shared mistakes</h2>
+      <p>When both local models agree, the claim stays on the device. Both are Qwen, so they can share a mistake. On IE, gate only is significantly below the cloud (<span data-macro="accRoutedIE">77.5%</span> against <span data-macro="accCloudIE">82.3%</span>, p&nbsp;=&nbsp;<span data-macro="mcnemarIEP">0.007</span>), and the gap is on claims kept on the device. The agreement recheck lifts IE to <span data-macro="accFullIE">78.8%</span>, no longer significant (p&nbsp;=&nbsp;<span data-macro="mcnemarFullIEP">0.055</span>).</p>
+      <table>
+        <thead><tr><th>IE claims kept on device</th><th>Claims</th><th>Local</th><th>Cloud</th><th>Gap</th></tr></thead>
+        <tbody>
+          <tr><td>Gate only</td><td data-macro="keptLocalIEn">381</td><td data-macro="keptLocalIERouted">76.9%</td><td data-macro="keptLocalIECloud">85.6%</td><td data-macro="keptLocalIEGap">8.7</td></tr>
+          <tr class="hl"><td>Full system</td><td data-macro="fullKeptLocalIEn">461</td><td data-macro="fullKeptLocalIERouted">80.7%</td><td data-macro="fullKeptLocalIECloud">84.8%</td><td data-macro="fullKeptLocalIEGap">4.1</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2><span class="n" data-nocheck="section number">5</span>What each routing rule does</h2>
+      <table>
+        <thead><tr><th>Rule</th><th>Claims</th><th>Local</th><th>Cloud</th></tr></thead>
+        <tbody>
+          <tr><td>Send: models disagree</td><td data-macro="trigDisagreeN">459</td><td data-macro="trigDisagreeSevenB">57.3%</td><td data-macro="trigDisagreeCloud">73.4%</td></tr>
+          <tr><td>Send: arithmetic claim</td><td data-macro="trigNumericN">449</td><td data-macro="trigNumericSevenB">64.4%</td><td data-macro="trigNumericCloud">78.2%</td></tr>
+          <tr><td>Send: agreement recheck fires</td><td data-macro="auditFired">102</td><td data-macro="auditLocalWouldScore">57.8%</td><td data-macro="auditCloudScored">66.7%</td></tr>
+          <tr><td>Keep: recheck sides with 7B</td><td data-macro="arbKept">269</td><td data-macro="arbKeptScore">74.7%</td><td data-macro="arbCloudOnSame">73.2%</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Device and cloud accuracy on the same claims. Arithmetic claims skip the local vote: both models fail them in the same direction.</p>
+    </section>
+
+    <section>
+      <h2><span class="n" data-nocheck="section number">6</span>Where the remaining errors are</h2>
+      <p>In <span data-macro="missingInfoAllTest">41.0%</span> of all errors (<span data-macro="missingInfoKnowTest">63.4%</span> of KNOW errors), the model says the evidence is missing and refutes. Always picking whichever local model is right would score <span data-macro="oracleLocalOnly">79.9%</span> with no cloud calls. That needs the gold label, so it cannot be built, but much of the remaining error is in routing.</p>
+    </section>
+
+    <section>
+      <h2><span class="n" data-nocheck="section number">7</span>What did not work</h2>
+      <p>Arithmetic on the device. A small model picked the numbers and fixed code calculated: <span data-macro="arithAcc">58.9%</span> against <span data-macro="arithCloudAcc">81.1%</span> for the cloud on the claims it answered (development split). With the correct numbers given, the code reaches <span data-macro="arithOracle">91.2%</span>.</p>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <p><b>Limits.</b> One benchmark of English SEC filings. Both local models come from one family. The two rechecks were designed after reading the test split.</p>
+  <p><b>Next.</b> A local pair from two model families, such as Qwen with Llama or Gemma, to test whether they disagree on more of the mistakes.</p>
+</footer>
+
+</div>
+
+<script>
+// ---------- self-check: overflow and fonts, shown as a red banner ----------
+document.fonts.ready.then(() => {
+  const mm = px => Math.round(px / (96 / 25.4));
+  const problems = [];
+  if (!document.fonts.check('22pt "IBM Plex Sans"')) problems.push('FONT NOT LOADED');
+  const p = document.querySelector('.poster');
+  if (p.scrollHeight > p.clientHeight + 1) problems.push('POSTER OVERFLOW ' + mm(p.scrollHeight - p.clientHeight) + 'mm');
+  const spare = [];
+  ['colL', 'colR'].forEach(id => {
+    const c = document.getElementById(id);
+    if (c.scrollHeight > c.clientHeight + 1) problems.push(id + ' OVERFLOW ' + mm(c.scrollHeight - c.clientHeight) + 'mm');
+    const last = c.lastElementChild.getBoundingClientRect().bottom;
+    spare.push(id + ' spare ' + mm(c.getBoundingClientRect().bottom - last) + 'mm');
+  });
+  const heights = ['header', '.headline', '.pipeline', '.cols', 'footer']
+    .map(q => q + ' ' + mm(document.querySelector(q).getBoundingClientRect().height) + 'mm');
+  const box = document.getElementById('check');
+  if (problems.length) { box.textContent = problems.join(' · '); box.style.display = 'block'; }
+  document.body.setAttribute('data-check', problems.length ? problems.join(' · ') : 'OK');
+  document.body.setAttribute('data-layout', spare.concat(heights).join(' | '));
+});
+</script>
+</body>
+</html>
